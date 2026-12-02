@@ -1,0 +1,1813 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#006529">
+<meta name="description" content="Prime Vet - Clínica veterinária. Saúde, prevenção e bem-estar para quem faz parte da sua família.">
+<title>PRIME VET | Clínica Veterinária</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --green:#006529;
+  --green-dark:#00451d;
+  --green-light:#e8f4eb;
+  --white:#ffffff;
+  --black:#000000;
+  --gray:#707772;
+  --light:#f5f8f5;
+  --border:#e3eae4;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  color:var(--black);
+  background:var(--white);
+  overflow-x:hidden;
+}
+
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+img{max-width:100%;display:block}
+.container{width:min(1180px,90%);margin:auto}
+section{position:relative}
+
+/* CURSOR */
+.cursor-glow{
+  position:fixed;
+  width:260px;
+  height:260px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(0,101,41,.09),transparent 70%);
+  pointer-events:none;
+  z-index:1;
+  transform:translate(-50%,-50%);
+}
+
+/* LOADER */
+.loader{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:var(--green-dark);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:18px;
+  transition:opacity .6s,visibility .6s;
+}
+.loader.hidden{opacity:0;visibility:hidden}
+.loader-logo{
+  color:white;
+  font-family:'Outfit',sans-serif;
+  font-size:36px;
+  font-weight:900;
+  letter-spacing:-2px;
+}
+.loader-logo span{color:#9ee6b0}
+.loader-track{
+  width:130px;
+  height:3px;
+  background:rgba(255,255,255,.2);
+  overflow:hidden;
+  border-radius:20px;
+}
+.loader-bar{
+  width:40%;
+  height:100%;
+  background:white;
+  animation:loading 1s ease-in-out infinite;
+}
+
+/* HEADER */
+header{
+  position:absolute;
+  width:100%;
+  top:0;
+  left:0;
+  z-index:100;
+  padding:24px 0;
+  transition:.35s;
+}
+header.scrolled{
+  position:fixed;
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(15px);
+  box-shadow:0 5px 25px rgba(0,0,0,.07);
+  padding:14px 0;
+}
+.nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:25px;
+}
+.brand{
+  font-family:'Outfit',sans-serif;
+  font-weight:900;
+  font-size:29px;
+  letter-spacing:-1.5px;
+  color:var(--green);
+  line-height:1;
+}
+.brand small{
+  display:block;
+  font-family:'DM Sans',sans-serif;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:4px;
+  color:var(--black);
+  margin-top:5px;
+}
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:29px;
+}
+.nav-links a{
+  font-size:12px;
+  font-weight:700;
+  color:var(--black);
+  position:relative;
+}
+.nav-links a::after{
+  content:"";
+  position:absolute;
+  bottom:-7px;
+  left:0;
+  width:0;
+  height:2px;
+  background:var(--green);
+  transition:.3s;
+}
+.nav-links a:hover::after{width:100%}
+.nav-cta{
+  background:var(--green);
+  color:white;
+  padding:14px 21px;
+  font-size:11px;
+  font-weight:800;
+  border-radius:50px;
+  transition:.3s;
+}
+.nav-cta:hover{
+  background:var(--black);
+  transform:translateY(-3px);
+}
+
+/* HERO */
+.hero{
+  min-height:760px;
+  background:var(--light);
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  padding:145px 0 90px;
+}
+.hero-bg-shape{
+  position:absolute;
+  width:650px;
+  height:650px;
+  border-radius:50%;
+  background:var(--green);
+  right:-110px;
+  top:80px;
+  animation:heroShape 9s ease-in-out infinite;
+}
+.hero-bg-shape::before{
+  content:"";
+  position:absolute;
+  inset:25px;
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:50%;
+  animation:spin 30s linear infinite;
+}
+.hero-grid{
+  position:absolute;
+  inset:0;
+  opacity:.2;
+  background-image:radial-gradient(#006529 1px,transparent 1px);
+  background-size:27px 27px;
+  mask-image:linear-gradient(90deg,black,transparent 70%);
+}
+.hero-content{
+  position:relative;
+  z-index:5;
+  max-width:570px;
+}
+.hero-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  background:#e3f1e7;
+  color:var(--green);
+  padding:10px 16px;
+  border-radius:50px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  margin-bottom:25px;
+}
+.tag-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--green);
+  animation:dotBlink 1.5s infinite;
+}
+.hero h1{
+  font-family:'Outfit',sans-serif;
+  font-size:clamp(48px,6.3vw,78px);
+  font-weight:900;
+  letter-spacing:-4px;
+  line-height:.99;
+  margin-bottom:25px;
+}
+.hero h1 span{
+  color:var(--green);
+  position:relative;
+  display:inline-block;
+}
+.hero h1 span::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:1px;
+  width:100%;
+  height:8px;
+  border-radius:20px;
+  background:rgba(0,101,41,.17);
+  animation:underlinePulse 2.5s infinite;
+}
+.hero-description{
+  max-width:450px;
+  color:#626a64;
+  line-height:1.8;
+  font-size:14px;
+  margin-bottom:30px;
+}
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:16px 23px;
+  border-radius:50px;
+  font-size:11px;
+  font-weight:800;
+  transition:.3s;
+  cursor:pointer;
+}
+.btn-green{
+  background:var(--green);
+  color:white;
+  box-shadow:0 8px 25px rgba(0,101,41,.2);
+  animation:greenPulse 3s infinite;
+}
+.btn-green:hover{
+  background:var(--black);
+  transform:translateY(-4px);
+}
+.btn-white{
+  background:white;
+  border:1px solid var(--border);
+}
+.btn-white:hover{
+  background:var(--green);
+  color:white;
+  border-color:var(--green);
+}
+.hero-social-proof{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-top:42px;
+}
+.proof-avatars{
+  display:flex;
+}
+.proof-avatars img{
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:3px solid var(--light);
+  object-fit:cover;
+  margin-left:-9px;
+}
+.proof-avatars img:first-child{margin-left:0}
+.proof-text{
+  font-size:10px;
+  color:#69716b;
+  line-height:1.5;
+}
+.proof-text strong{
+  display:block;
+  color:var(--black);
+  font-size:11px;
+}
+
+/* FOTO HERO */
+.hero-photo-area{
+  position:absolute;
+  z-index:3;
+  right:5%;
+  top:145px;
+  width:min(43%,510px);
+  height:500px;
+}
+.hero-photo{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:48% 48% 25px 25px;
+  border:9px solid rgba(255,255,255,.75);
+  box-shadow:0 30px 80px rgba(0,0,0,.18);
+  animation:photoFloat 6s ease-in-out infinite;
+}
+.hero-photo-area::before{
+  content:"";
+  position:absolute;
+  width:120px;
+  height:120px;
+  background:#c9edcf;
+  border-radius:50%;
+  top:-35px;
+  right:-25px;
+  z-index:-1;
+  animation:float 5s ease-in-out infinite;
+}
+.hero-photo-area::after{
+  content:"";
+  position:absolute;
+  width:100px;
+  height:100px;
+  border:2px dashed rgba(255,255,255,.7);
+  border-radius:50%;
+  left:-40px;
+  bottom:20px;
+  animation:spin 20s linear infinite;
+}
+
+/* CARDS FLUTUANTES */
+.floating-card{
+  position:absolute;
+  z-index:6;
+  background:white;
+  border-radius:17px;
+  padding:15px 18px;
+  box-shadow:0 15px 45px rgba(0,0,0,.13);
+  animation:float 4s ease-in-out infinite;
+}
+.floating-card.card-one{
+  left:-45px;
+  top:75px;
+}
+.floating-card.card-two{
+  right:-30px;
+  bottom:65px;
+  animation-delay:-2s;
+}
+.float-icon{
+  width:37px;
+  height:37px;
+  display:grid;
+  place-items:center;
+  background:#e6f4e9;
+  border-radius:12px;
+  font-size:20px;
+  margin-bottom:8px;
+}
+.floating-card strong{
+  display:block;
+  font-size:11px;
+}
+.floating-card small{
+  color:var(--gray);
+  font-size:9px;
+}
+
+/* PATINHAS */
+.paw{
+  position:absolute;
+  font-size:24px;
+  opacity:.15;
+  pointer-events:none;
+  animation:pawFloat 7s ease-in-out infinite;
+}
+.paw.p1{top:17%;left:48%}
+.paw.p2{top:72%;left:43%;animation-delay:-3s}
+.paw.p3{top:12%;right:8%;animation-delay:-1s}
+
+/* MARQUEE VISUAL */
+.trust-band{
+  background:var(--green);
+  color:white;
+  padding:21px 0;
+  overflow:hidden;
+}
+.trust-inner{
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  gap:30px;
+  flex-wrap:wrap;
+}
+.trust-item{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.7px;
+}
+.trust-item span{
+  font-size:20px;
+  animation:float 3s ease-in-out infinite;
+}
+
+/* SOBRE */
+.about{
+  padding:115px 0;
+  overflow:hidden;
+}
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:85px;
+  align-items:center;
+}
+.about-image-wrap{
+  position:relative;
+  padding:0 35px 35px 0;
+}
+.about-image-wrap::before{
+  content:"";
+  position:absolute;
+  bottom:0;
+  right:0;
+  width:75%;
+  height:75%;
+  background:var(--green);
+  border-radius:20px;
+}
+.about-image{
+  width:100%;
+  height:440px;
+  object-fit:cover;
+  border-radius:20px;
+  position:relative;
+  z-index:1;
+}
+.about-sticker{
+  position:absolute;
+  z-index:2;
+  bottom:65px;
+  left:-25px;
+  width:115px;
+  height:115px;
+  background:var(--green);
+  color:white;
+  border:6px solid white;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  font-family:'Outfit',sans-serif;
+  font-weight:800;
+  font-size:13px;
+  line-height:1.2;
+  animation:spinSlow 16s linear infinite;
+}
+.section-label{
+  font-size:10px;
+  font-weight:900;
+  color:var(--green);
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:16px;
+}
+.section-title{
+  font-family:'Outfit',sans-serif;
+  font-size:clamp(34px,4vw,51px);
+  font-weight:800;
+  letter-spacing:-2px;
+  line-height:1.08;
+  margin-bottom:22px;
+}
+.section-title span{color:var(--green)}
+.section-text{
+  color:var(--gray);
+  font-size:14px;
+  line-height:1.9;
+  margin-bottom:17px;
+}
+.about-points{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin:28px 0;
+}
+.about-point{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:12px;
+  font-weight:700;
+}
+.point-check{
+  width:25px;
+  height:25px;
+  border-radius:50%;
+  background:var(--green-light);
+  color:var(--green);
+  display:grid;
+  place-items:center;
+  font-size:13px;
+  flex:none;
+}
+
+/* NÚMEROS */
+.numbers{
+  background:var(--black);
+  color:white;
+  padding:65px 0;
+  position:relative;
+  overflow:hidden;
+}
+.numbers::before{
+  content:"";
+  position:absolute;
+  width:400px;
+  height:400px;
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:50%;
+  top:-200px;
+  left:-100px;
+}
+.numbers-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:25px;
+  position:relative;
+}
+.number-item{
+  text-align:center;
+  border-right:1px solid #292929;
+}
+.number-item:last-child{border:0}
+.number-value{
+  font-family:'Outfit',sans-serif;
+  font-size:42px;
+  font-weight:900;
+  color:#80c995;
+  letter-spacing:-2px;
+}
+.number-item p{
+  color:#b7b7b7;
+  font-size:11px;
+  margin-top:5px;
+}
+
+/* SERVIÇOS */
+.services{
+  padding:110px 0;
+  background:var(--light);
+}
+.section-header{
+  text-align:center;
+  max-width:650px;
+  margin:0 auto 55px;
+}
+.section-header .section-title{margin-bottom:15px}
+.section-header p{
+  font-size:13px;
+  line-height:1.8;
+  color:var(--gray);
+}
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:19px;
+}
+.service-card{
+  background:white;
+  padding:34px 29px;
+  border-radius:18px;
+  min-height:245px;
+  position:relative;
+  overflow:hidden;
+  border:1px solid #edf0ed;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+  transform-style:preserve-3d;
+}
+.service-card::before{
+  content:"";
+  position:absolute;
+  width:150px;
+  height:150px;
+  border-radius:50%;
+  background:var(--green-light);
+  right:-75px;
+  top:-75px;
+  transition:.4s;
+}
+.service-card:hover::before{
+  transform:scale(1.6);
+  background:#d9efdf;
+}
+.service-card:hover{
+  border-color:#c6dfcc;
+  box-shadow:0 20px 45px rgba(0,70,25,.09);
+}
+.service-icon{
+  position:relative;
+  z-index:1;
+  width:55px;
+  height:55px;
+  border-radius:16px;
+  background:var(--green-light);
+  color:var(--green);
+  display:grid;
+  place-items:center;
+  font-size:26px;
+  margin-bottom:25px;
+  transition:.35s;
+}
+.service-card:hover .service-icon{
+  transform:rotate(-10deg) scale(1.1);
+  background:var(--green);
+  color:white;
+}
+.service-card h3{
+  position:relative;
+  z-index:1;
+  font-family:'Outfit',sans-serif;
+  font-size:20px;
+  margin-bottom:12px;
+}
+.service-card p{
+  position:relative;
+  z-index:1;
+  color:var(--gray);
+  font-size:12px;
+  line-height:1.8;
+}
+
+/* GALERIA */
+.gallery{
+  padding:110px 0;
+  background:white;
+  overflow:hidden;
+}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:1.15fr .85fr .85fr;
+  grid-template-rows:230px 230px;
+  gap:15px;
+}
+.gallery-item{
+  position:relative;
+  overflow:hidden;
+  border-radius:17px;
+  cursor:pointer;
+}
+.gallery-item:first-child{grid-row:span 2}
+.gallery-item img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .7s;
+}
+.gallery-item:hover img{transform:scale(1.09)}
+.gallery-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,rgba(0,0,0,.7),transparent 55%);
+  display:flex;
+  align-items:flex-end;
+  padding:22px;
+  color:white;
+  opacity:.9;
+  transition:.3s;
+}
+.gallery-item:hover .gallery-overlay{opacity:1}
+.gallery-overlay strong{
+  font-family:'Outfit',sans-serif;
+  font-size:16px;
+}
+
+/* DIFERENCIAIS */
+.care{
+  padding:100px 0;
+  background:var(--green);
+  color:white;
+  overflow:hidden;
+}
+.care-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:70px;
+  align-items:center;
+}
+.care .section-label{color:#bce6c7}
+.care .section-title{color:white}
+.care .section-title span{color:#bce6c7}
+.care .section-text{color:#e0eee3}
+.care-image{
+  width:100%;
+  height:420px;
+  object-fit:cover;
+  border-radius:22px;
+  border:7px solid rgba(255,255,255,.15);
+  animation:photoFloat 6s ease-in-out infinite;
+}
+.care-features{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:17px;
+  margin-top:30px;
+}
+.care-feature{
+  padding:17px;
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:12px;
+  transition:.3s;
+}
+.care-feature:hover{
+  background:rgba(255,255,255,.2);
+  transform:translateY(-5px);
+}
+.care-feature strong{
+  display:block;
+  font-family:'Outfit',sans-serif;
+  font-size:14px;
+  margin-bottom:6px;
+}
+.care-feature small{
+  color:#d7eadc;
+  font-size:10px;
+  line-height:1.6;
+}
+
+/* DEPOIMENTOS */
+.testimonials{
+  padding:110px 0;
+  background:var(--light);
+  overflow:hidden;
+}
+.testimonial-window{
+  max-width:820px;
+  margin:auto;
+  overflow:hidden;
+}
+.testimonial-track{
+  display:flex;
+  transition:transform .55s cubic-bezier(.22,.8,.3,1);
+}
+.testimonial{
+  flex:0 0 100%;
+  padding:10px;
+}
+.testimonial-card{
+  background:white;
+  padding:48px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(0,0,0,.04);
+}
+.stars{
+  color:#e9ad27;
+  font-size:19px;
+  letter-spacing:4px;
+  margin-bottom:20px;
+}
+.testimonial-card blockquote{
+  font-family:'Outfit',sans-serif;
+  font-size:clamp(18px,2.6vw,25px);
+  font-weight:600;
+  line-height:1.5;
+  margin-bottom:22px;
+}
+.testimonial-card small{color:var(--gray);font-size:11px}
+.testimonial-controls{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin-top:25px;
+}
+.testimonial-controls button{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  border:1px solid var(--border);
+  background:white;
+  cursor:pointer;
+  transition:.3s;
+}
+.testimonial-controls button:hover{
+  background:var(--green);
+  color:white;
+}
+
+/* CTA */
+.cta{
+  padding:90px 0;
+  background:var(--black);
+  color:white;
+  overflow:hidden;
+}
+.cta-box{
+  background:var(--green);
+  padding:65px;
+  border-radius:25px;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:35px;
+}
+.cta-box::before{
+  content:"";
+  position:absolute;
+  width:350px;
+  height:350px;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:50%;
+  right:15%;
+  top:-200px;
+  box-shadow:0 0 0 30px rgba(255,255,255,.04),0 0 0 60px rgba(255,255,255,.03);
+  animation:spinSlow 35s linear infinite;
+}
+.cta-content{position:relative;z-index:1}
+.cta-box h2{
+  font-family:'Outfit',sans-serif;
+  font-size:clamp(30px,4vw,47px);
+  line-height:1.1;
+  letter-spacing:-1.5px;
+  max-width:650px;
+}
+.cta-box p{
+  font-size:12px;
+  color:#e0f0e4;
+  margin-top:15px;
+}
+.cta-box .btn{
+  position:relative;
+  z-index:1;
+  background:white;
+  color:var(--green);
+  flex:none;
+}
+.cta-box .btn:hover{
+  background:var(--black);
+  color:white;
+}
+
+/* FOOTER */
+footer{
+  background:var(--black);
+  color:white;
+  padding:60px 0 25px;
+}
+.footer-top{
+  display:grid;
+  grid-template-columns:1.5fr 1fr 1fr;
+  gap:45px;
+  padding-bottom:45px;
+}
+.footer-brand .brand{color:white}
+.footer-brand .brand small{color:#aaa}
+.footer-brand p{
+  color:#999;
+  font-size:12px;
+  line-height:1.8;
+  max-width:320px;
+  margin-top:20px;
+}
+.footer-col h4{
+  font-family:'Outfit',sans-serif;
+  font-size:14px;
+  margin-bottom:18px;
+}
+.footer-col a,.footer-col p{
+  display:block;
+  color:#aaa;
+  font-size:12px;
+  line-height:2.3;
+  transition:.2s;
+}
+.footer-col a:hover{color:#80c995}
+.footer-bottom{
+  border-top:1px solid #292929;
+  padding-top:23px;
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  color:#777;
+  font-size:10px;
+}
+
+/* WHATSAPP FIXO */
+.whatsapp-float{
+  position:fixed;
+  z-index:150;
+  right:25px;
+  bottom:25px;
+  width:61px;
+  height:61px;
+  border-radius:50%;
+  background:#16a34a;
+  color:white;
+  display:grid;
+  place-items:center;
+  font-size:28px;
+  box-shadow:0 8px 25px rgba(0,0,0,.22);
+  animation:whatsappPulse 2.2s infinite;
+  transition:.3s;
+}
+.whatsapp-float:hover{
+  transform:scale(1.1) rotate(-8deg);
+}
+.whatsapp-float svg{
+  width:28px;
+  height:28px;
+  fill:white;
+}
+
+/* BOTÃO TOPO */
+.back-top{
+  position:fixed;
+  bottom:100px;
+  right:33px;
+  width:42px;
+  height:42px;
+  border:0;
+  border-radius:50%;
+  background:var(--black);
+  color:white;
+  font-size:19px;
+  cursor:pointer;
+  z-index:120;
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(10px);
+  transition:.3s;
+}
+.back-top.visible{
+  opacity:1;
+  pointer-events:auto;
+  transform:translateY(0);
+}
+
+/* REVEAL */
+.reveal{
+  opacity:0;
+  transform:translateY(35px);
+  transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);
+}
+.reveal.show{
+  opacity:1;
+  transform:translateY(0);
+}
+.reveal-left{
+  opacity:0;
+  transform:translateX(-35px);
+  transition:.8s;
+}
+.reveal-left.show{
+  opacity:1;
+  transform:translateX(0);
+}
+.reveal-right{
+  opacity:0;
+  transform:translateX(35px);
+  transition:.8s;
+}
+.reveal-right.show{
+  opacity:1;
+  transform:translateX(0);
+}
+
+/* KEYFRAMES */
+@keyframes loading{
+  0%{transform:translateX(-120%)}
+  100%{transform:translateX(350%)}
+}
+@keyframes heroShape{
+  0%,100%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-18px) scale(1.025)}
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-13px)}
+}
+@keyframes photoFloat{
+  0%,100%{transform:translateY(0) rotate(0)}
+  50%{transform:translateY(-9px) rotate(.5deg)}
+}
+@keyframes dotBlink{
+  0%,100%{box-shadow:0 0 0 0 rgba(0,101,41,.3)}
+  50%{box-shadow:0 0 0 7px rgba(0,101,41,0)}
+}
+@keyframes underlinePulse{
+  0%,100%{opacity:.7;transform:scaleX(1)}
+  50%{opacity:1;transform:scaleX(.94)}
+}
+@keyframes greenPulse{
+  0%,100%{box-shadow:0 8px 25px rgba(0,101,41,.2)}
+  50%{box-shadow:0 8px 32px rgba(0,101,41,.43)}
+}
+@keyframes whatsappPulse{
+  0%{box-shadow:0 0 0 0 rgba(22,163,74,.5)}
+  70%{box-shadow:0 0 0 16px rgba(22,163,74,0)}
+  100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}
+}
+@keyframes pawFloat{
+  0%,100%{transform:translateY(0) rotate(-12deg)}
+  50%{transform:translateY(-25px) rotate(12deg)}
+}
+
+/* RESPONSIVO */
+@media(max-width:1000px){
+  .hero-photo-area{right:2%;width:42%;height:430px}
+  .hero-bg-shape{width:520px;height:520px;right:-150px}
+  .hero-content{max-width:52%}
+  .nav-links{gap:16px}
+  .about-grid,.care-grid{gap:45px}
+}
+@media(max-width:760px){
+  .cursor-glow{display:none}
+  header{padding:18px 0}
+  .nav-links{display:none}
+  .brand{font-size:25px}
+  .nav-cta{padding:12px 15px;font-size:10px}
+  .hero{
+    min-height:unset;
+    padding:130px 0 65px;
+  }
+  .hero-bg-shape{
+    width:330px;height:330px;
+    top:auto;bottom:-100px;right:-150px;
+  }
+  .hero-content{max-width:100%}
+  .hero h1{font-size:52px;letter-spacing:-2.5px}
+  .hero-description{font-size:13px}
+  .hero-photo-area{
+    position:relative;
+    top:auto;right:auto;
+    width:85%;
+    height:350px;
+    margin:65px auto 15px;
+  }
+  .hero-photo{border-radius:40% 40% 20px 20px}
+  .floating-card.card-one{left:-25px;top:30px}
+  .floating-card.card-two{right:-20px;bottom:30px}
+  .paw.p1{display:none}
+  .trust-inner{justify-content:center;gap:20px 30px}
+  .trust-item{font-size:9px}
+  .about,.services,.gallery,.testimonials{padding:75px 0}
+  .about-grid,.care-grid{grid-template-columns:1fr;gap:40px}
+  .about-image{height:340px}
+  .about-sticker{width:90px;height:90px;font-size:11px}
+  .numbers{padding:50px 0}
+  .numbers-grid{grid-template-columns:1fr 1fr;gap:30px 10px}
+  .number-item:nth-child(2){border:0}
+  .number-value{font-size:35px}
+  .services-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .service-card{padding:23px 18px;min-height:230px}
+  .service-card h3{font-size:17px}
+  .service-card p{font-size:11px}
+  .gallery-grid{
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:220px 160px 160px;
+  }
+  .gallery-item:first-child{grid-row:span 2}
+  .care-image{height:320px}
+  .care-features{gap:10px}
+  .testimonial-card{padding:32px 22px}
+  .cta{padding:65px 0}
+  .cta-box{display:block;padding:38px 25px}
+  .cta-box .btn{margin-top:25px}
+  .footer-top{grid-template-columns:1fr 1fr;gap:30px}
+  .footer-brand{grid-column:1/-1}
+  .footer-bottom{display:block;line-height:2}
+}
+@media(max-width:420px){
+  .hero h1{font-size:44px}
+  .hero-photo-area{height:290px}
+  .services-grid{grid-template-columns:1fr}
+  .service-card{min-height:190px}
+  .about-points{grid-template-columns:1fr}
+  .gallery-grid{grid-template-rows:180px 140px 140px}
+  .number-value{font-size:30px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="loader" id="loader">
+  <div class="loader-logo">PRIME <span>VET</span></div>
+  <div class="loader-track"><div class="loader-bar"></div></div>
+</div>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<header id="header">
+  <div class="container nav">
+    <a href="#inicio" class="brand">
+      PRIME VET
+      <small>CLÍNICA VETERINÁRIA</small>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#inicio">Início</a>
+      <a href="#sobre">A clínica</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#estrutura">Nosso espaço</a>
+      <a href="#contato">Contato</a>
+    </nav>
+
+    <a href="https://wa.me/55SEUNUMEROAQUI" class="nav-cta" target="_blank">
+      AGENDAR ATENDIMENTO ↗
+    </a>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-grid"></div>
+  <div class="hero-bg-shape"></div>
+
+  <span class="paw p1">🐾</span>
+  <span class="paw p2">🐾</span>
+  <span class="paw p3">🐾</span>
+
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-tag">
+        <span class="tag-dot"></span>
+        Cuidado veterinário
+      </div>
+
+      <h1>
+        Eles fazem parte da família.<br>
+        <span>Merecem o melhor.</span>
+      </h1>
+
+      <p class="hero-description">
+        Na Prime Vet, a saúde e o bem-estar do seu pet são prioridade.
+        Um espaço dedicado à prevenção, ao cuidado e à qualidade de vida
+        de quem transforma nossos dias.
+      </p>
+
+      <div class="hero-actions">
+        <a href="https://wa.me/55SEUNUMEROAQUI" target="_blank" class="btn btn-green">
+          AGENDAR CONSULTA <span>↗</span>
+        </a>
+        <a href="#servicos" class="btn btn-white">
+          CONHEÇA A PRIME VET
+        </a>
+      </div>
+
+      <div class="hero-social-proof">
+        <div class="proof-avatars">
+          <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=100&q=80" alt="Cachorro">
+          <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=100&q=80" alt="Gato">
+          <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=100&q=80" alt="Cachorro">
+        </div>
+        <div class="proof-text">
+          <strong>Amor em cada detalhe</strong>
+          Cuidado pensado para cada pet.
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-photo-area">
+      <img class="hero-photo"
+        src="https://images.unsplash.com/photo-1581888227599-779811939961?auto=format&fit=crop&w=1200&q=90"
+        alt="Cachorro recebendo carinho de profissional veterinário">
+
+      <div class="floating-card card-one">
+        <div class="float-icon">🐶</div>
+        <strong>Saúde e bem-estar</strong>
+        <small>Seu pet em boas mãos</small>
+      </div>
+
+      <div class="floating-card card-two">
+        <div class="float-icon">💚</div>
+        <strong>Amor pelos animais</strong>
+        <small>Cuidado em cada momento</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAIXA -->
+<section class="trust-band">
+  <div class="container trust-inner">
+    <div class="trust-item"><span>🐾</span> SAÚDE ANIMAL</div>
+    <div class="trust-item"><span>💚</span> PREVENÇÃO</div>
+    <div class="trust-item"><span>🐕</span> BEM-ESTAR</div>
+    <div class="trust-item"><span>🐈</span> CUIDADO</div>
+    <div class="trust-item"><span>✚</span> MEDICINA VETERINÁRIA</div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="about" id="sobre">
+  <div class="container about-grid">
+
+    <div class="about-image-wrap reveal-left">
+      <img class="about-image"
+        src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=1200&q=85"
+        alt="Veterinária examinando um cachorro">
+      <div class="about-sticker">AMOR<br>QUE CUIDA<br>🐾</div>
+    </div>
+
+    <div class="reveal-right">
+      <div class="section-label">Conheça a Prime Vet</div>
+      <h2 class="section-title">
+        Muito além de uma consulta. <span>Uma relação de confiança.</span>
+      </h2>
+
+      <p class="section-text">
+        Sabemos que seu pet não é apenas um animal de estimação.
+        Ele é companhia, alegria e parte da sua história.
+      </p>
+
+      <p class="section-text">
+        Por isso, a Prime Vet acredita em um atendimento que valoriza
+        a saúde, a prevenção e o respeito às necessidades de cada animal.
+      </p>
+
+      <div class="about-points">
+        <div class="about-point"><span class="point-check">✓</span> Atenção individualizada</div>
+        <div class="about-point"><span class="point-check">✓</span> Saúde e prevenção</div>
+        <div class="about-point"><span class="point-check">✓</span> Orientação aos tutores</div>
+        <div class="about-point"><span class="point-check">✓</span> Bem-estar animal</div>
+      </div>
+
+      <a href="https://wa.me/55SEUNUMEROAQUI" target="_blank" class="btn btn-green">
+        FALE COM A PRIME VET ↗
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTADORES -->
+<section class="numbers">
+  <div class="container numbers-grid">
+    <div class="number-item reveal">
+      <div class="number-value" data-count="100" data-suffix="%">0</div>
+      <p>Dedicação aos pets</p>
+    </div>
+    <div class="number-item reveal">
+      <div class="number-value" data-count="1" data-suffix=" só">0</div>
+      <p>Objetivo: saúde e bem-estar</p>
+    </div>
+    <div class="number-item reveal">
+      <div class="number-value">🐾</div>
+      <p>Respeito a cada animal</p>
+    </div>
+    <div class="number-item reveal">
+      <div class="number-value">💚</div>
+      <p>Amor pela vida animal</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="services" id="servicos">
+  <div class="container">
+
+    <div class="section-header reveal">
+      <div class="section-label">O que oferecemos</div>
+      <h2 class="section-title">
+        Cuidado completo para <span>quem faz parte da sua vida.</span>
+      </h2>
+      <p>
+        Conheça algumas das áreas de atendimento veterinário da Prime Vet.
+        Entre em contato para consultar os serviços disponíveis.
+      </p>
+    </div>
+
+    <div class="services-grid">
+
+      <article class="service-card reveal">
+        <div class="service-icon">🩺</div>
+        <h3>Consultas veterinárias</h3>
+        <p>Acompanhamento clínico, avaliação da saúde e orientação para os tutores.</p>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-icon">💉</div>
+        <h3>Vacinação</h3>
+        <p>Orientação e cuidados preventivos para proteger a saúde do seu animal.</p>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-icon">🔬</div>
+        <h3>Exames</h3>
+        <p>Recursos de apoio à avaliação veterinária e investigação da saúde do pet.</p>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-icon">🐕</div>
+        <h3>Medicina preventiva</h3>
+        <p>Acompanhamento e orientações para promover qualidade de vida em todas as fases.</p>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-icon">❤️</div>
+        <h3>Acompanhamento</h3>
+        <p>Orientações e cuidados conforme as necessidades individuais de cada animal.</p>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-icon">🐈</div>
+        <h3>Saúde felina</h3>
+        <p>Atenção às particularidades dos gatos, com avaliação e orientação veterinária.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section class="gallery" id="estrutura">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Nosso universo</div>
+      <h2 class="section-title">
+        Um mundo de <span>patinhas, carinho e saúde.</span>
+      </h2>
+      <p>
+        Cada pet tem sua personalidade. Cada cuidado tem sua importância.
+      </p>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=1000&q=85" alt="Cachorro feliz com seu tutor">
+        <div class="gallery-overlay"><strong>Companhia que transforma</strong></div>
+      </div>
+
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=800&q=85" alt="Gato em ambiente confortável">
+        <div class="gallery-overlay"><strong>Bem-estar felino</strong></div>
+      </div>
+
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1551717743-49959800b1f6?auto=format&fit=crop&w=800&q=85" alt="Cachorro brincando">
+        <div class="gallery-overlay"><strong>Vida mais feliz</strong></div>
+      </div>
+
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=800&q=85" alt="Cachorro em momento de lazer">
+        <div class="gallery-overlay"><strong>Amor em cada fase</strong></div>
+      </div>
+
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=800&q=85" alt="Cão recebendo carinho">
+        <div class="gallery-overlay"><strong>Carinho que faz bem</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section class="care">
+  <div class="container care-grid">
+
+    <div class="reveal-left">
+      <div class="section-label">O que nos move</div>
+      <h2 class="section-title">
+        O cuidado que seu pet merece. <span>O carinho que ele conhece.</span>
+      </h2>
+
+      <p class="section-text">
+        Cuidar da saúde animal também é orientar quem está ao lado dele
+        todos os dias. Na Prime Vet, valorizamos a prevenção, a informação
+        e o vínculo entre tutores e seus pets.
+      </p>
+
+      <div class="care-features">
+        <div class="care-feature">
+          <strong>🐾 Prevenção</strong>
+          <small>Orientações para uma rotina mais saudável.</small>
+        </div>
+        <div class="care-feature">
+          <strong>💚 Atenção</strong>
+          <small>Respeito às particularidades de cada animal.</small>
+        </div>
+        <div class="care-feature">
+          <strong>🩺 Saúde</strong>
+          <small>Acompanhamento e avaliação veterinária.</small>
+        </div>
+        <div class="care-feature">
+          <strong>❤️ Vínculo</strong>
+          <small>Parceria com quem ama e cuida do pet.</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal-right">
+      <img class="care-image"
+        src="https://images.unsplash.com/photo-1511174511562-5f7f18b874f8?auto=format&fit=crop&w=1200&q=85"
+        alt="Veterinária cuidando de um animal">
+    </div>
+
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Experiência Prime Vet</div>
+      <h2 class="section-title">
+        Quem ama seu pet sabe o valor de <span>cuidar bem.</span>
+      </h2>
+      <p>
+        Um relacionamento de confiança começa com atenção e respeito.
+      </p>
+    </div>
+
+    <div class="testimonial-window reveal">
+      <div class="testimonial-track" id="testimonialTrack">
+
+        <div class="testimonial">
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <blockquote>
+              "Aqui entra o depoimento real de um tutor sobre sua experiência com a Prime Vet."
+            </blockquote>
+            <small>Depoimento de cliente</small>
+          </div>
+        </div>
+
+        <div class="testimonial">
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <blockquote>
+              "Aqui você pode inserir uma avaliação real sobre o atendimento e os cuidados recebidos."
+            </blockquote>
+            <small>Depoimento de cliente</small>
+          </div>
+        </div>
+
+        <div class="testimonial">
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <blockquote>
+              "Compartilhe a experiência de quem confia à Prime Vet a saúde do seu pet."
+            </blockquote>
+            <small>Depoimento de cliente</small>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="testimonial-controls">
+      <button id="prevTestimonial" aria-label="Depoimento anterior">←</button>
+      <button id="nextTestimonial" aria-label="Próximo depoimento">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contato">
+  <div class="container">
+    <div class="cta-box reveal">
+      <div class="cta-content">
+        <h2>Seu melhor amigo merece uma vida cheia de saúde e bons momentos.</h2>
+        <p>Entre em contato com a Prime Vet e consulte nossos atendimentos.</p>
+      </div>
+
+      <a href="https://wa.me/55SEUNUMEROAQUI" target="_blank" class="btn">
+        AGENDAR ATENDIMENTO ↗
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+
+      <div class="footer-brand">
+        <a href="#inicio" class="brand">
+          PRIME VET
+          <small>CLÍNICA VETERINÁRIA</small>
+        </a>
+        <p>
+          Saúde, prevenção e bem-estar para os animais que fazem parte
+          da sua família. Um cuidado que começa pelo respeito à vida.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <a href="#inicio">Início</a>
+        <a href="#sobre">A clínica</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#estrutura">Nosso espaço</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Atendimento</h4>
+        <a href="https://wa.me/55SEUNUMEROAQUI" target="_blank">WhatsApp</a>
+        <a href="#contato">Agendar consulta</a>
+        <p>Consulte os horários disponíveis.</p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Prime Vet. Todos os direitos reservados.</span>
+      <span>Clínica Veterinária</span>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a class="whatsapp-float"
+   href="https://wa.me/55SEUNUMEROAQUI"
+   target="_blank"
+   aria-label="Conversar pelo WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M16 .5A15.3 15.3 0 0 0 2.8 23.5L.7 31l7.7-2A15.5 15.5 0 1 0 16 .5zm0 28.2c-2.4 0-4.7-.6-6.7-1.9l-.5-.3-4.5 1.2 1.2-4.4-.3-.5a12.7 12.7 0 1 1 10.8 5.9zm7-9.5c-.4-.2-2.2-1.1-2.5-1.2-.3-.1-.6-.2-.8.2-.2.4-.9 1.2-1.1 1.4-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.4-.6.1-.2 0-.5 0-.7-.1-.2-.8-2-1.1-2.7-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.8c.2.3 2.6 4 6.2 5.6.9.4 1.6.7 2.1.8.9.3 1.7.3 2.3.2.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.7.2-1.8-.1-.2-.4-.3-.8-.5z"/>
+  </svg>
+</a>
+
+<button class="back-top" id="backTop" aria-label="Voltar ao topo">↑</button>
+
+<script>
+/* =====================================
+   PRIME VET - INTERAÇÕES E ANIMAÇÕES
+===================================== */
+
+/* LOADER */
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.getElementById('loader').classList.add('hidden');
+  },650);
+});
+
+/* CURSOR COM BRILHO */
+const cursorGlow=document.getElementById('cursorGlow');
+
+if(window.matchMedia('(pointer:fine)').matches){
+  document.addEventListener('mousemove',(e)=>{
+    cursorGlow.style.left=e.clientX+'px';
+    cursorGlow.style.top=e.clientY+'px';
+  });
+}else{
+  cursorGlow.style.display='none';
+}
+
+/* HEADER AO ROLAR */
+const header=document.getElementById('header');
+const backTop=document.getElementById('backTop');
+
+window.addEventListener('scroll',()=>{
+  if(window.scrollY>80){
+    header.classList.add('scrolled');
+  }else{
+    header.classList.remove('scrolled');
+  }
+
+  if(window.scrollY>500){
+    backTop.classList.add('visible');
+  }else{
+    backTop.classList.remove('visible');
+  }
+},{passive:true});
+
+/* VOLTAR AO TOPO */
+backTop.addEventListener('click',()=>{
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* REVEAL DOS ELEMENTOS */
+const revealObserver=new IntersectionObserver((entries)=>{
+  entries.forEach((entry)=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>{
+  revealObserver.observe(el);
+});
+
+/* CONTADORES ANIMADOS */
+const counterObserver=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(!entry.isIntersecting)return;
+
+    const element=entry.target;
+    const target=Number(element.dataset.count);
+    const suffix=element.dataset.suffix||'';
+    const duration=1700;
+    const start=performance.now();
+
+    function update(now){
+      const progress=Math.min((now-start)/duration,1);
+      const eased=1-Math.pow(1-progress,4);
+      element.textContent=Math.floor(target*eased)+suffix;
+
+      if(progress<1){
+        requestAnimationFrame(update);
+      }
+    }
+
+    requestAnimationFrame(update);
+    counterObserver.unobserve(element);
+  });
+},{threshold:.5});
+
+document.querySelectorAll('[data-count]').forEach(el=>{
+  counterObserver.observe(el);
+});
+
+/* EFEITO 3D NOS CARDS */
+const cards=document.querySelectorAll('.service-card');
+
+if(window.matchMedia('(pointer:fine)').matches){
+  cards.forEach(card=>{
+    card.addEventListener('mousemove',(e)=>{
+      const rect=card.getBoundingClientRect();
+      const x=e.clientX-rect.left;
+      const y=e.clientY-rect.top;
+
+      const rotateY=((x-rect.width/2)/rect.width)*8;
+      const rotateX=-((y-rect.height/2)/rect.height)*8;
+
+      card.style.transform=`perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+    });
+
+    card.addEventListener('mouseleave',()=>{
+      card.style.transform='';
+    });
+  });
+}
+
+/* SLIDER DE DEPOIMENTOS */
+const testimonialTrack=document.getElementById('testimonialTrack');
+const testimonials=document.querySelectorAll('.testimonial');
+const prevButton=document.getElementById('prevTestimonial');
+const nextButton=document.getElementById('nextTestimonial');
+
+let testimonialIndex=0;
+let testimonialTimer;
+
+function showTestimonial(index){
+  testimonialIndex=(index+testimonials.length)%testimonials.length;
+  testimonialTrack.style.transform=`translateX(-${testimonialIndex*100}%)`;
+}
+
+function startTestimonialTimer(){
+  clearInterval(testimonialTimer);
+  testimonialTimer=setInterval(()=>{
+    showTestimonial(testimonialIndex+1);
+  },6500);
+}
+
+prevButton.addEventListener('click',()=>{
+  showTestimonial(testimonialIndex-1);
+  startTestimonialTimer();
+});
+
+nextButton.addEventListener('click',()=>{
+  showTestimonial(testimonialIndex+1);
+  startTestimonialTimer();
+});
+
+startTestimonialTimer();
+
+/* PATINHAS DINÂMICAS NO FUNDO */
+const pawSymbols=['🐾','✦','•'];
+
+function createFloatingPaw(){
+  const paw=document.createElement('span');
+  paw.textContent=pawSymbols[Math.floor(Math.random()*pawSymbols.length)];
+
+  paw.style.position='fixed';
+  paw.style.left=Math.random()*100+'vw';
+  paw.style.bottom='-35px';
+  paw.style.fontSize=(12+Math.random()*15)+'px';
+  paw.style.opacity='.12';
+  paw.style.pointerEvents='none';
+  paw.style.zIndex='0';
+  paw.style.transition='transform 8s linear,opacity 8s linear';
+
+  document.body.appendChild(paw);
+
+  requestAnimationFrame(()=>{
+    paw.style.transform=`translate(${Math.random()*90-45}px,-${window.innerHeight+100}px) rotate(${Math.random()*240}deg)`;
+    paw.style.opacity='0';
+  });
+
+  setTimeout(()=>paw.remove(),8200);
+}
+
+let pawInterval=setInterval(createFloatingPaw,1500);
+
+/* ANIMAÇÃO DE ENTRADA DOS CARDS EM CASCATA */
+const staggerGroups=document.querySelectorAll('.services-grid,.numbers-grid,.care-features');
+
+const staggerObserver=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      [...entry.target.children].forEach((child,index)=>{
+        child.style.transitionDelay=(index*100)+'ms';
+        child.classList.add('show');
+      });
+      staggerObserver.unobserve(entry.target);
+    }
+  });
+},{threshold:.15});
+
+staggerGroups.forEach(group=>{
+  group.querySelectorAll('.reveal').forEach(item=>{
+    revealObserver.unobserve(item);
+  });
+  staggerObserver.observe(group);
+});
+
+/* PARALLAX SUAVE NO HERO */
+const heroPhoto=document.querySelector('.hero-photo-area');
+
+if(window.matchMedia('(pointer:fine)').matches){
+  document.querySelector('.hero').addEventListener('mousemove',(e)=>{
+    const rect=e.currentTarget.getBoundingClientRect();
+    const x=(e.clientX-rect.left)/rect.width-.5;
+    const y=(e.clientY-rect.top)/rect.height-.5;
+
+    heroPhoto.style.transform=`translate(${x*12}px,${y*12}px)`;
+  });
+
+  document.querySelector('.hero').addEventListener('mouseleave',()=>{
+    heroPhoto.style.transform='';
+  });
+}
+
+/* PAUSA ANIMAÇÕES QUANDO A ABA NÃO ESTÁ VISÍVEL */
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){
+    clearInterval(pawInterval);
+    clearInterval(testimonialTimer);
+  }else{
+    pawInterval=setInterval(createFloatingPaw,1500);
+    startTestimonialTimer();
+  }
+});
+
+/* ANO AUTOMÁTICO NO RODAPÉ */
+const footerYear=document.querySelector('.footer-bottom span');
+if(footerYear){
+  footerYear.textContent=`© ${new Date().getFullYear()} Prime Vet. Todos os direitos reservados.`;
+}
+</script>
+
+</body>
+</html>
